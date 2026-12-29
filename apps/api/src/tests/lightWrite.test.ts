@@ -35,7 +35,7 @@ describe("lightWrite", () => {
 
   it("is used only by the writes listed in docs/DATABASE.md", () => {
     const users = sourceFiles(SRC)
-      .filter((f) => !f.endsWith("config/lightWrite.ts"))
+      .filter((f) => !f.endsWith(join("config", "lightWrite.ts")))
       .filter((f) => readFileSync(f, "utf8").match(USE))
       .map((f) => relative(SRC, f).split("\\").join("/"))
       .sort();
